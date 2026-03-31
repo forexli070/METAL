@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metal Legends - Suara Sang Legenda</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Metal+Mania&family=Roboto:wght@400;700&display=swap');
+
+        :root {
+            --metal-red: #b91c1c;
+            --metal-black: #050505;
+        }
+
+        body {
+            background-color: var(--metal-black);
+            color: #f3f4f6;
+            font-family: 'Roboto', sans-serif;
+            background-image: 
+                linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)),
+                url('https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?auto=format&fit=crop&w=1920&q=80');
+            background-attachment: fixed;
+            background-size: cover;
+        }
+
+        .metal-font {
+            font-family: 'Metal Mania', cursive;
+        }
+
+        .band-card {
+            background: rgba(17, 17, 17, 0.9);
+            border: 1px solid #333;
+            border-bottom: 3px solid var(--metal-red);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .band-card:hover {
+            transform: scale(1.05);
+            background: rgba(26, 26, 26, 1);
+            box-shadow: 0 0 25px rgba(185, 28, 28, 0.4);
+            border-color: #ef4444;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: #111;
+            border: 1px solid #b91c1c;
+            max-width: 500px;
+            width: 100%;
+            border-radius: 4px;
+            position: relative;
+            box-shadow: 0 0 50px rgba(185, 28, 28, 0.2);
+        }
+
+        .btn-metal {
+            background: linear-gradient(to bottom, #b91c1c, #7f1d1d);
+            border: 1px solid #ef4444;
+            transition: all 0.2s;
+        }
+
+        .btn-metal:hover {
+            background: linear-gradient(to bottom, #ef4444, #b91c1c);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(185, 28, 28, 0.5);
+        }
+
+        .btn-metal:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="py-16 text-center border-b border-red-900/30 bg-black/80">
+        <h1 class="text-6xl md:text-8xl metal-font text-red-600 tracking-tighter mb-4 drop-shadow-lg">METAL LEGENDS</h1>
+        <p class="text-gray-400 text-lg uppercase tracking-[0.3em] font-light">Suara Dari Kegelapan</p>
+    </header>
+
+    <main class="container mx-auto px-4 py-12 pb-32">
+        <div id="band-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            <!-- Cards will be injected here -->
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div id="voice-modal" class="modal" onclick="if(event.target === this) closeModal()">
+        <div class="modal-content p-8 text-center animate-in fade-in zoom-in duration-300">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-500 hover:text-white text-3xl font-light">&times;</button>
+            
+            <div id="modal-initial" class="w-24 h-24 mx-auto rounded-full border-2 border-red-600 flex items-center justify-center text-5xl metal-font text-red-500 bg-zinc-900 mb-6">
+                M
+            </div>
+            
+            <h2 id="modal-band-name" class="text-4xl metal-font text-white mb-2 uppercase tracking-wide">BAND NAME</h2>
+            <p id="modal-member-name" class="text-red-500 font-bold mb-6 tracking-widest text-sm">— ANGGOTA —</p>
+            
+            <div class="bg-zinc-900/50 p-6 rounded border border-zinc-800 mb-8 italic text-zinc-300 leading-relaxed">
+                <p id="modal-quote" class="text-lg">"..."</p>
+            </div>
+
+            <button id="speak-btn" class="btn-metal text-white font-bold py-4 px-10 rounded uppercase tracking-tighter flex items-center justify-center gap-3 w-full">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M11.536 14.01A8.473 8.473 0 0 0 14.026 8a8.473 8.473 0 0 0-2.49-6.01l-.708.707A7.476 7.476 0 0 1 13.025 8c0 2.071-.84 3.946-2.197 5.303l.708.707z"/>
+                    <path d="M10.121 12.596A6.48 6.48 0 0 0 12.025 8a6.48 6.48 0 0 0-1.904-4.596l-.707.707A5.483 5.483 0 0 1 11.025 8a5.483 5.483 0 0 1-1.61 3.89l.706.706z"/>
+                    <path d="M8.707 11.182A4.486 4.486 0 0 0 10.025 8a4.486 4.486 0 0 0-1.318-3.182l-.707.707A3.489 3.489 0 0 1 9.025 8a3.489 3.489 0 0 1-1.025 2.475l.707.707zM6.717 3.55A.5.5 0 0 1 7 4v8a.5.5 0 0 1-.812.39L3.825 10.5H1.5A.5.5 0 0 1 1 10V6a.5.5 0 0 1 .5-.5h2.325l2.363-1.89a.5.5 0 0 1 .529-.06z"/>
+                </svg>
+                Dengarkan Suara
+            </button>
+            
+            <p id="audio-status" class="mt-4 text-xs text-zinc-600 uppercase tracking-widest h-4"></p>
+        </div>
+    </div>
+
+    <script>
+        const bands = [
+            { name: "Metallica", member: "James Hetfield", genre: "Thrash Metal", quote: "Berikan aku bahan bakar, berikan aku api, berikan aku yang aku inginkan! Tetaplah setia pada dirimu sendiri, kawan." },
+            { name: "Iron Maiden", member: "Bruce Dickinson", genre: "Heavy Metal", quote: "Teriaklah untukku! Hidup ini terlalu singkat untuk dihabiskan dengan ketakutan. Naiklah ke panggung kehidupan!" },
+            { name: "Slayer", member: "Tom Araya", genre: "Thrash Metal", quote: "Hujan darah dari langit! Kebebasan adalah melakukan apa yang kamu cintai tanpa kompromi." },
+            { name: "Black Sabbath", member: "Ozzy Osbourne", genre: "Heavy Metal", quote: "Aku adalah orang besi! Jangan pernah berhenti menggila, karena kegilaan adalah bumbu kehidupan." },
+            { name: "Slipknot", member: "Corey Taylor", genre: "Nu Metal", quote: "Aku mendorong jari-jariku ke mataku! Jangan pernah biarkan siapapun mendikte siapa dirimu sebenarnya." },
+            { name: "Burgerkill", member: "Vicky Mono", genre: "Metalcore", quote: "Dari Bandung untuk dunia! Teruslah mengaum, jangan biarkan api kreativitas kita padam oleh siapapun." },
+            { name: "Pantera", member: "Phil Anselmo", genre: "Groove Metal", quote: "Kekuatan yang luar biasa! Hormatilah sejarahmu, tapi jangan biarkan masa lalu mengikat langkahmu." },
+            { name: "Deadsquad", member: "Daniel Mardhame", genre: "Death Metal", quote: "Pasukan mati tidak akan pernah mundur! Presisi dan kecepatan adalah kunci dari setiap perjuangan." },
+            { name: "Megadeth", member: "Dave Mustaine", genre: "Thrash Metal", quote: "Simfoni kehancuran! Musik adalah senjata terbaik untuk melawan ketidakadilan dunia." },
+            { name: "System of a Down", member: "Serj Tankian", genre: "Alt Metal", quote: "Bangun! Mengapa kamu meninggalkan kunci di atas meja? Pertanyakan segalanya, termasuk otoritas." },
+            { name: "Avenged Sevenfold", member: "M. Shadows", genre: "Heavy Metal", quote: "Kita semua hanya manusia, tapi musik kita akan hidup selamanya. Jangan menyerah pada kegelapan." },
+            { name: "Sepultura", member: "Max Cavalera", genre: "Groove Metal", quote: "Akar! Darah! Hutan! Musik metal adalah bahasa universal yang menyatukan semua suku di dunia." },
+            { name: "Korn", member: "Jonathan Davis", genre: "Nu Metal", quote: "Rasakan rasa sakitnya. Musik adalah tempat kita bersembunyi saat dunia tidak lagi masuk akal." },
+            { name: "Seringai", member: "Arian 13", genre: "High Octane", quote: "Menolak tua! Hidup ini singkat, pastikan kamu bersenang-senang dan tetap berisik!" },
+            { name: "Lamb of God", member: "Randy Blythe", genre: "Groove Metal", quote: "Berjalanlah denganku di neraka. Kekuatan sejati muncul saat kita menghadapi badai terdalam kita." },
+            { name: "Motorhead", member: "Lemmy Kilmister", genre: "Hard Rock", quote: "Lahir untuk kalah, hidup untuk menang! Jangan pernah minta maaf karena menjadi dirimu sendiri." },
+            { name: "Cannibal Corpse", member: "George Fisher", genre: "Death Metal", quote: "Selalu ada tempat untuk kegelapan. Jangan takut pada monster di bawah ranjangmu." },
+            { name: "Gojira", member: "Joe Duplantier", genre: "Prog Death", quote: "Pikirkan tentang planet kita. Suara keras ini adalah peringatan bagi kita semua." },
+            { name: "Judas Priest", member: "Rob Halford", genre: "Heavy Metal", quote: "Melanggar hukum! Jadilah dirimu yang paling otentik, tidak peduli apa kata dunia luar." },
+            { name: "Beside", member: "Agrog", genre: "Deathcore", quote: "Bandung metal selamanya! Jangan pernah lupakan akar darimana kamu berasal." }
+        ];
+
+        let currentBand = null;
+
+        function init() {
+            const grid = document.getElementById('band-grid');
+            bands.forEach(band => {
+                const card = document.createElement('div');
+                card.className = 'band-card p-8 rounded shadow-xl';
+                card.innerHTML = `
+                    <p class="text-red-600 text-[10px] font-bold tracking-[0.2em] mb-2 uppercase">${band.genre}</p>
+                    <h3 class="text-3xl metal-font text-white mb-1">${band.name}</h3>
+                    <p class="text-zinc-500 text-sm mb-6">${band.member}</p>
+                    <div class="w-10 h-1 bg-red-700"></div>
+                `;
+                card.onclick = () => openBand(band);
+                grid.appendChild(card);
+            });
+
+            document.getElementById('speak-btn').onclick = speak;
+        }
+
+        function openBand(band) {
+            currentBand = band;
+            document.getElementById('modal-band-name').innerText = band.name;
+            document.getElementById('modal-member-name').innerText = `— ${band.member} —`;
+            document.getElementById('modal-quote').innerText = `"${band.quote}"`;
+            document.getElementById('modal-initial').innerText = band.name[0];
+            document.getElementById('voice-modal').style.display = 'flex';
+            document.getElementById('audio-status').innerText = "";
+        }
+
+        function closeModal() {
+            window.speechSynthesis.cancel();
+            document.getElementById('voice-modal').style.display = 'none';
+        }
+
+        function speak() {
+            if (!currentBand) return;
+
+            // Batalkan suara sebelumnya
+            window.speechSynthesis.cancel();
+
+            const text = `Saya ${currentBand.member} dari ${currentBand.name}. ${currentBand.quote}`;
+            const utterance = new SpeechSynthesisUtterance(text);
+            
+            // Pengaturan Suara
+            utterance.lang = 'id-ID';
+            utterance.pitch = 0.4; // Lebih berat/nge-bass
+            utterance.rate = 0.85;  // Sedikit lebih lambat agar dramatis
+            utterance.volume = 1.0;
+
+            // Cari suara pria Indonesia di sistem (jika ada)
+            const voices = window.speechSynthesis.getVoices();
+            const idVoice = voices.find(v => v.lang.includes('id') || v.lang.includes('ID'));
+            if (idVoice) utterance.voice = idVoice;
+
+            utterance.onstart = () => {
+                document.getElementById('audio-status').innerText = "Sedang Berbicara...";
+            };
+
+            utterance.onend = () => {
+                document.getElementById('audio-status').innerText = "Selesai.";
+            };
+
+            utterance.onerror = (e) => {
+                console.error("Speech Error:", e);
+                document.getElementById('audio-status').innerText = "Gagal memutar suara.";
+            };
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // Penting untuk memuat suara di awal (untuk Chrome)
+        window.speechSynthesis.onvoiceschanged = () => {
+            console.log("Voices loaded:", window.speechSynthesis.getVoices().length);
+        };
+
+        window.onload = init;
+    </script>
+</body>
+</html>
